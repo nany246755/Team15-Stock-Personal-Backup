@@ -1,7 +1,29 @@
 @import "tailwindcss";
 
+/* =========================================
+   TEAM 15 SHARED DESIGN TOKENS
+========================================= */
+
 @theme {
+  /* Nany: Products, Pricing, Owner Dashboard */
+
+  --color-brand-navy: #15223c;
+  --color-brand-navy-light: #223250;
+  --color-brand-orange: #ffa51a;
+  --color-brand-orange-soft: #fff2d8;
+  --color-brand-canvas: #f6f8fc;
+  --color-brand-ink: #182640;
+  --color-brand-muted: #778399;
+  --color-brand-border: #e4e9f1;
+  --color-brand-blue: #4d7fd0;
+  --color-brand-teal: #239387;
+  --color-brand-coral: #d16d5e;
+  --color-brand-purple: #8562c5;
+
+  /* Andro: Checkout and Sales */
+
   --font-sans: "Figtree", system-ui, sans-serif;
+
   --color-midnight: #14213d;
   --color-midnight-soft: #26365c;
   --color-marigold: #fca311;
@@ -15,56 +37,160 @@
   --color-stock: #15703f;
   --color-error: #b3261e;
   --color-error-light: #ffb4ab;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@layer base {
-  body { @apply bg-counter text-midnight font-sans; }
-  button, label, input { touch-action: manipulation; }
-  button:not(:disabled) { cursor: pointer; }
-  button:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 1px; box-shadow: 0 0 0 5px var(--color-midnight); }
+/* =========================================
+   GLOBAL APPLICATION STYLES
+========================================= */
+
+:root {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer components {
-  .press, .btn-marigold, .btn-outline {
-    transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease;
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-brand-canvas);
+  color: var(--color-brand-ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* =========================================
+   SHARED ACCESSIBILITY STYLES
+========================================= */
+
+@layer base {
+  button,
+  label,
+  input {
+    touch-action: manipulation;
   }
-  :is(.press, .btn-marigold, .btn-outline):active:not(:disabled) { transform: scale(0.97); }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 5px var(--color-midnight);
+  }
+}
+
+/* =========================================
+   SALES COMPONENT STYLES
+========================================= */
+
+@layer components {
+  .press,
+  .btn-marigold,
+  .btn-outline {
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+
+  :is(.press, .btn-marigold, .btn-outline):active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Primary sales button */
 
   .btn-marigold {
     @apply flex min-h-14 items-center justify-center gap-3 rounded-xl bg-marigold px-6 text-lg font-bold text-midnight not-disabled:hover:bg-marigold-light disabled:bg-line disabled:text-muted;
   }
+
+  /* Secondary sales button */
+
   .btn-outline {
     @apply flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 font-semibold not-disabled:hover:border-midnight disabled:opacity-45;
   }
+
+  /* Sales filter chips */
+
   .chip {
     @apply min-h-11 rounded-full border border-line bg-white px-5 font-semibold not-aria-pressed:hover:border-midnight aria-pressed:border-midnight aria-pressed:bg-midnight aria-pressed:text-white;
-    transition: background-color 140ms ease, border-color 140ms ease;
+
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease;
   }
+
+  /* Checkout layout */
+
   .sales-grid {
-    @apply mx-auto grid max-w-[92rem] items-start gap-6 px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_26rem];
+    @apply mx-auto grid max-w-[92rem] items-start gap-6 bg-counter px-4 py-6 font-sans text-midnight sm:px-8 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_26rem];
   }
+
+  /* Checkout side panel */
+
   .side-panel {
     @apply flex scroll-mt-6 flex-col overflow-hidden lg:sticky lg:top-6 lg:h-[calc(100dvh-7.25rem)] lg:min-h-[30rem];
   }
-  .select { @apply cursor-pointer; }
-  .select option { @apply bg-white text-midnight; }
 
-  /* Browsers without this feature keep their own list, which still works. */
+  /* Sales dropdowns */
+
+  .select {
+    @apply cursor-pointer;
+  }
+
+  .select option {
+    @apply bg-white text-midnight;
+  }
+
+  /* Enhanced select support */
+
   @supports (appearance: base-select) {
-    .select, .select::picker(select) { appearance: base-select; }
-    .select { @apply flex items-center gap-2; }
+    .select,
+    .select::picker(select) {
+      appearance: base-select;
+    }
+
+    .select {
+      @apply flex items-center gap-2;
+    }
+
     .select::picker-icon {
       content: "";
       width: 1.25rem;
       height: 1.25rem;
       margin-left: auto;
       background: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+
       transition: rotate 160ms var(--ease-out);
     }
-    .select:open::picker-icon { rotate: 180deg; }
+
+    .select:open::picker-icon {
+      rotate: 180deg;
+    }
+
     .select::picker(select) {
       margin-block: 0.5rem;
       padding: 0.375rem;
@@ -72,19 +198,40 @@
       border-radius: 1rem;
       background: #fff;
       box-shadow: 0 12px 32px rgb(20 33 61 / 0.22);
-      transition: opacity 140ms var(--ease-out), translate 140ms var(--ease-out);
+
+      transition:
+        opacity 140ms var(--ease-out),
+        translate 140ms var(--ease-out);
     }
+
     .select:open::picker(select) {
-      @starting-style { opacity: 0; translate: 0 -6px; }
+      @starting-style {
+        opacity: 0;
+        translate: 0 -6px;
+      }
     }
+
     .select option {
       @apply flex min-h-11 items-center gap-3 rounded-xl px-4 text-base font-semibold text-midnight;
       outline: none;
     }
-    .select option:is(:hover, :focus-visible) { background: var(--color-counter); }
-    .select option:checked { background: var(--color-marigold); }
-    .select option:checked:is(:hover, :focus-visible) { background: var(--color-marigold-light); }
-    .select option:focus-visible { box-shadow: inset 0 0 0 2px var(--color-midnight); }
+
+    .select option:is(:hover, :focus-visible) {
+      background: var(--color-counter);
+    }
+
+    .select option:checked {
+      background: var(--color-marigold);
+    }
+
+    .select option:checked:is(:hover, :focus-visible) {
+      background: var(--color-marigold-light);
+    }
+
+    .select option:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-midnight);
+    }
+
     .select option::checkmark {
       content: "";
       order: 1;
@@ -92,23 +239,62 @@
       height: 1.125rem;
       margin-left: auto;
       background: currentColor;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.5 5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.5 5 5L20 6.5'/%3E%3C/svg%3E")
+        center / contain no-repeat;
     }
   }
 
-  .card { @apply rounded-2xl border border-line bg-white; }
+  /* Shared card */
+
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+
+  /* Sales dialogs */
 
   .dialog {
-    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
-    @starting-style { opacity: 0; transform: translateY(12px) scale(0.98); }
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
   }
-  .dialog::backdrop { background: rgb(20 33 61 / 0.65); }
+
+  .dialog::backdrop {
+    background: rgb(20 33 61 / 0.65);
+  }
+
+  /* Reduced motion accessibility */
 
   @media (prefers-reduced-motion: reduce) {
-    .press, .btn-marigold, .btn-outline { transition: background-color 140ms ease; }
-    :is(.press, .btn-marigold, .btn-outline):active:not(:disabled) { transform: none; }
-    .select::picker-icon { transition: none; }
-    .select::picker(select) { transition: opacity 140ms ease; }
-    .dialog { transition: opacity 200ms ease; @starting-style { transform: none; } }
+    .press,
+    .btn-marigold,
+    .btn-outline {
+      transition: background-color 140ms ease;
+    }
+
+    :is(.press, .btn-marigold, .btn-outline):active:not(:disabled) {
+      transform: none;
+    }
+
+    .select::picker-icon {
+      transition: none;
+    }
+
+    .select::picker(select) {
+      transition: opacity 140ms ease;
+    }
+
+    .dialog {
+      transition: opacity 200ms ease;
+
+      @starting-style {
+        transform: none;
+      }
+    }
   }
 }
