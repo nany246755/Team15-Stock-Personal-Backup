@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --color-midnight: #14213d;
+  --color-midnight-soft: #26365c;
+  --color-marigold: #fca311;
+  --color-marigold-light: #ffb437;
+  --color-marigold-wash: #fff4e0;
+  --color-counter: #eef1f6;
+  --color-cream: #fdf7ee;
+  --color-peach: #fbe7cc;
+  --color-line: #d9dfe9;
+  --color-muted: #54607a;
+  --color-stock: #15703f;
+  --color-error: #b3261e;
+  --color-error-light: #ffb4ab;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  body { @apply bg-counter text-midnight font-sans; }
+  button, label, input { touch-action: manipulation; }
+  button:not(:disabled) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 1px; box-shadow: 0 0 0 5px var(--color-midnight); }
+}
+
+@layer components {
+  .press, .btn-marigold, .btn-outline {
+    transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease;
+  }
+  :is(.press, .btn-marigold, .btn-outline):active:not(:disabled) { transform: scale(0.97); }
+
+  .btn-marigold {
+    @apply flex min-h-14 items-center justify-center gap-3 rounded-xl bg-marigold px-6 text-lg font-bold text-midnight not-disabled:hover:bg-marigold-light disabled:bg-line disabled:text-muted;
+  }
+  .btn-outline {
+    @apply flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 font-semibold not-disabled:hover:border-midnight disabled:opacity-45;
+  }
+  .chip {
+    @apply min-h-11 rounded-full border border-line bg-white px-5 font-semibold not-aria-pressed:hover:border-midnight aria-pressed:border-midnight aria-pressed:bg-midnight aria-pressed:text-white;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .sales-grid {
+    @apply mx-auto grid max-w-[92rem] items-start gap-6 px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_26rem];
+  }
+  .side-panel {
+    @apply flex scroll-mt-6 flex-col overflow-hidden lg:sticky lg:top-6 lg:h-[calc(100dvh-7.25rem)] lg:min-h-[30rem];
+  }
+  .select { @apply cursor-pointer; }
+  .select option { @apply bg-white text-midnight; }
+
+  /* Browsers without this feature keep their own list, which still works. */
+  @supports (appearance: base-select) {
+    .select, .select::picker(select) { appearance: base-select; }
+    .select { @apply flex items-center gap-2; }
+    .select::picker-icon {
+      content: "";
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-left: auto;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: rotate 160ms var(--ease-out);
+    }
+    .select:open::picker-icon { rotate: 180deg; }
+    .select::picker(select) {
+      margin-block: 0.5rem;
+      padding: 0.375rem;
+      border: 1px solid var(--color-line);
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 12px 32px rgb(20 33 61 / 0.22);
+      transition: opacity 140ms var(--ease-out), translate 140ms var(--ease-out);
+    }
+    .select:open::picker(select) {
+      @starting-style { opacity: 0; translate: 0 -6px; }
+    }
+    .select option {
+      @apply flex min-h-11 items-center gap-3 rounded-xl px-4 text-base font-semibold text-midnight;
+      outline: none;
+    }
+    .select option:is(:hover, :focus-visible) { background: var(--color-counter); }
+    .select option:checked { background: var(--color-marigold); }
+    .select option:checked:is(:hover, :focus-visible) { background: var(--color-marigold-light); }
+    .select option:focus-visible { box-shadow: inset 0 0 0 2px var(--color-midnight); }
+    .select option::checkmark {
+      content: "";
+      order: 1;
+      width: 1.125rem;
+      height: 1.125rem;
+      margin-left: auto;
+      background: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.5 5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+
+  .card { @apply rounded-2xl border border-line bg-white; }
+
+  .dialog {
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    @starting-style { opacity: 0; transform: translateY(12px) scale(0.98); }
+  }
+  .dialog::backdrop { background: rgb(20 33 61 / 0.65); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .press, .btn-marigold, .btn-outline { transition: background-color 140ms ease; }
+    :is(.press, .btn-marigold, .btn-outline):active:not(:disabled) { transform: none; }
+    .select::picker-icon { transition: none; }
+    .select::picker(select) { transition: opacity 140ms ease; }
+    .dialog { transition: opacity 200ms ease; @starting-style { transform: none; } }
+  }
+}
