@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Icon from '../../ui/Icon.jsx';
 import { STOCK_STATUS } from '../../../pages/dashboards/CashierDashboard/cashierDashboard.js';
 

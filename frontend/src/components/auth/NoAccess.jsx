@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useAuth } from '../../hooks/useAuth.js';
 import { homeFor } from '../../routes/roleHome.js';
 import FullPageMessage from './FullPageMessage.jsx';

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router';
 import NewReturn from './NewReturn.jsx';
 import ReturnRequests from './ReturnRequests.jsx';
 
@@ -9,7 +9,7 @@ export default function ReturnsManagement() {
   const navigate = useNavigate();
   const { pathname, search, key, hash } = useLocation();
 
-  // A link to this page, from the top bar or a receipt, always lands on the return itself.
+  // A link from the sidebar or a receipt opens the new-return view.
   useEffect(() => {
     if (!hash) setView('new');
   }, [key]);

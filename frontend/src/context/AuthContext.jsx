@@ -68,6 +68,7 @@ export function AuthProvider({ children }) {
     status,
     user: session?.user ?? null,
     notice,
+    getAccessToken,
     async signIn(email, password) {
       const result = await authService.signIn(email.trim(), password);
       if (result.session) keep(result.session);

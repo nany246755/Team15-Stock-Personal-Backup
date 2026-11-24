@@ -145,14 +145,20 @@ test('backend errors keep their code, message and request ID', async () => {
 
 test('each role starts on its own page and returns only to its own pages', async () => {
   const { canOpen, homeFor } = await import('../../frontend/src/routes/roleHome.js');
-  assert.deepEqual(['CASHIER', 'OWNER', 'PRODUCT_MANAGER', null].map(homeFor), ['/dashboard', '/sales/reports', '/no-access', '/no-access']);
+  assert.deepEqual(['CASHIER', 'OWNER', 'PRODUCT_MANAGER', null].map(homeFor), ['/dashboard', '/dashboard/owner', '/dashboard/product-manager', '/no-access']);
   assert.equal(canOpen('CASHIER', '/sales/history'), true);
-  assert.equal(canOpen('CASHIER', '/sales/availability'), true, 'not in the menu, but allowed');
+  assert.equal(canOpen('CASHIER', '/sales/availability'), true);
   assert.equal(canOpen('OWNER', '/sales/availability'), false);
-  assert.equal(canOpen('OWNER', '/dashboard'), false);
+  assert.equal(canOpen('OWNER', '/dashboard'), true);
+  assert.equal(canOpen('OWNER', '/dashboard/product-manager'), true);
   assert.equal(canOpen('CASHIER', '/sales/returns?sale=1'), true);
   assert.equal(canOpen('OWNER', '/sales/history'), false);
   assert.equal(canOpen('CASHIER', '/sales/reports'), false);
+  assert.equal(canOpen('CASHIER', '/products/catalogue'), false);
+  assert.equal(canOpen('OWNER', '/owner/approvals'), true);
+  assert.equal(canOpen('PRODUCT_MANAGER', '/products/details?sku=HOU-001'), true);
+  assert.equal(canOpen('PRODUCT_MANAGER', '/owner/approvals'), false);
+  assert.equal(canOpen('PRODUCT_MANAGER', '/dashboard/owner'), false);
   assert.equal(canOpen('CASHIER', '/sales/checkout-evil'), false);
   assert.equal(canOpen(null, '/sales/checkout'), false);
 });

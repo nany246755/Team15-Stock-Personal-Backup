@@ -28,6 +28,7 @@ function SidebarLink({ item, onClose, nested = false }) {
   return (
     <NavLink
       to={item.path}
+      end
       onClick={onClose}
       className={({ isActive }) => `${row} ${isActive ? activeStyle : navHover}`}
     >
@@ -89,7 +90,7 @@ export default function Sidebar({ open, onClose, role, userName }) {
         <div className="mt-auto shrink-0 border-t border-white/10 px-5 py-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-orange text-sm font-bold text-brand-navy">{initialsOf(userName)}</div>
-            <div className="min-w-0"><p className="truncate text-sm font-semibold">{userName}</p><p className="text-xs text-slate-400">{role.replaceAll("_", " ").toLowerCase()} preview</p></div>
+            <div className="min-w-0"><p className="truncate text-sm font-semibold">{userName}</p><p className="text-xs capitalize text-slate-400">{role.replaceAll("_", " ").toLowerCase()}</p></div>
           </div>
         </div>
       </aside>

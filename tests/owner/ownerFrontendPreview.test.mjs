@@ -83,10 +83,10 @@ test("staff search, role and status filters compose correctly", () => {
 });
 
 test("new Owner routes and enabled navigation entries are present", () => {
-  const main = readFileSync(new URL("../../frontend/src/main.jsx", import.meta.url), "utf8");
+  const routes = readFileSync(new URL("../../frontend/src/routes/AppRoutes.jsx", import.meta.url), "utf8");
   const navigation = readFileSync(new URL("../../frontend/src/routes/navigation.js", import.meta.url), "utf8");
-  assert.match(main, /path="\/owner\/approvals" element=\{<ApprovalsCenter \/>\}/);
-  assert.match(main, /path="\/owner\/settings" element=\{<SettingsUserManagement \/>\}/);
+  assert.match(routes, /path="\/owner\/approvals" element=\{<ApprovalsCenter \/>\}/);
+  assert.match(routes, /path="\/owner\/settings" element=\{<SettingsUserManagement \/>\}/);
   assert.match(navigation, /label: "Approvals Center"[^\n]*enabled: true/);
   assert.match(navigation, /label: "Settings & User Management"[^\n]*enabled: true/);
 });

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router';
 import { useAuth } from '../../../hooks/useAuth.js';
 import { canOpen, homeFor } from '../../../routes/roleHome.js';
 import Icon from '../../../components/ui/Icon.jsx';
