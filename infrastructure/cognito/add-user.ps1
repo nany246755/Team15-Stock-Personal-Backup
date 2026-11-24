@@ -15,10 +15,20 @@ $env:AWS_ACCESS_KEY_ID = 'test'
 $env:AWS_SECRET_ACCESS_KEY = 'test'
 $env:AWS_DEFAULT_REGION = $Region
 
+# Windows PowerShell 5 stops on any text the AWS CLI writes to its error output and hides it,
+# so errors are collected here and shown in full.
 function Invoke-Cognito {
-  $output = & aws --endpoint-url $Endpoint --output json cognito-idp @args 2>&1
-  if ($LASTEXITCODE -ne 0) { throw "aws cognito-idp $($args[0]) failed: $output" }
-  if ($output) { return ($output | Out-String | ConvertFrom-Json) }
+  $previous = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    $output = & aws --endpoint-url $Endpoint --output json cognito-idp @args 2>&1
+  } finally {
+    $ErrorActionPreference = $previous
+  }
+  $errors = ($output | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] } | ForEach-Object { $_.ToString() }) -join ' '
+  $json = ($output | Where-Object { $_ -isnot [System.Management.Automation.ErrorRecord] } | Out-String).Trim()
+  if ($LASTEXITCODE -ne 0) { throw "aws cognito-idp $($args[0]) failed: $errors" }
+  if ($json) { return ($json | ConvertFrom-Json) }
 }
 
 $pool = (Invoke-Cognito list-user-pools --max-results 60).UserPools | Where-Object { $_.Name -eq $PoolName } | Select-Object -First 1
