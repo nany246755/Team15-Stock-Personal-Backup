@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Fact from '../shared/Fact.jsx';
 import Icon from '../../../components/ui/Icon.jsx';
 import { formatMoney, toCents } from '../shared/money.js';

@@ -24,7 +24,7 @@ export const NAV_GROUPS = [
     items: [
       { label: "Dashboard", path: "/dashboard/owner", section: "Overview", icon: LayoutDashboard, enabled: true, roles: ["OWNER"] },
       { label: "Dashboard", path: "/dashboard/product-manager", section: "Overview", icon: LayoutDashboard, enabled: true, roles: ["PRODUCT_MANAGER"] },
-      { label: "Dashboard", path: "/dashboard/cashier", section: "Overview", icon: LayoutDashboard, enabled: false, roles: ["CASHIER"] },
+      { label: "Dashboard", path: "/dashboard", section: "Overview", icon: LayoutDashboard, enabled: true, roles: ["CASHIER"] },
       {
         label: "Products",
         icon: Boxes,
@@ -39,10 +39,11 @@ export const NAV_GROUPS = [
       { label: "Purchase Orders", path: "/inventory/purchase-orders", section: "Inventory", icon: ClipboardList, enabled: false, roles: ["OWNER", "PRODUCT_MANAGER"] },
       { label: "Stock Transfers", path: "/inventory/transfers", section: "Inventory", icon: Truck, enabled: false, roles: ["OWNER", "PRODUCT_MANAGER", "CASHIER"] },
       { label: "Stock Counts & Audit", path: "/inventory/counts", section: "Inventory", icon: ClipboardCheck, enabled: false, roles: ["OWNER", "PRODUCT_MANAGER", "CASHIER"] },
-      { label: "Checkout", path: "/sales/checkout", section: "Sales", icon: ShoppingCart, enabled: false, roles: ["OWNER", "CASHIER"] },
-      { label: "Sales History", path: "/sales/history", section: "Sales", icon: ReceiptText, enabled: false, roles: ["OWNER", "CASHIER"] },
-      { label: "Returns", path: "/sales/returns", section: "Sales", icon: RotateCcw, enabled: false, roles: ["OWNER", "CASHIER"] },
-      { label: "Profit Reports", path: "/sales/reports", section: "Sales", icon: BarChart3, enabled: false, roles: ["OWNER"] },
+      { label: "Product Availability", path: "/sales/availability", section: "Sales", icon: PackageSearch, enabled: true, roles: ["CASHIER"] },
+      { label: "Checkout", path: "/sales/checkout", section: "Sales", icon: ShoppingCart, enabled: true, roles: ["CASHIER"] },
+      { label: "Sales History", path: "/sales/history", section: "Sales", icon: ReceiptText, enabled: true, roles: ["CASHIER"] },
+      { label: "Returns", path: "/sales/returns", section: "Sales", icon: RotateCcw, enabled: true, roles: ["CASHIER"] },
+      { label: "Profit Reports", path: "/sales/reports", section: "Sales", icon: BarChart3, enabled: true, roles: ["OWNER"] },
     ],
   },
   {

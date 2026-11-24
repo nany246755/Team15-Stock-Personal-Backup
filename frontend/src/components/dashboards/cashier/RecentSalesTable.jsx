@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Icon from '../../ui/Icon.jsx';
 import { formatMoney, toCents } from '../../../pages/sales/shared/money.js';
 import { receiptNumber, SALE_STATUS, saleWhen } from '../../../pages/dashboards/CashierDashboard/cashierDashboard.js';

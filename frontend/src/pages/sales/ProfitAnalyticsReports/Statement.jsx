@@ -1,6 +1,8 @@
 import { formatMoney, toCents } from '../shared/money.js';
 import { formatPercent, monthName } from './reports.js';
 
+const panelClass = 'card side-panel max-2xl:static max-2xl:h-auto max-2xl:min-h-0';
+
 const Line = ({ label, value, minus, strong }) => (
   <div className={`flex justify-between gap-4 py-1.5 ${strong ? 'mt-1 border-t border-midnight pt-2.5 text-lg font-bold' : ''}`}>
     <dt>{label}</dt>
@@ -9,12 +11,12 @@ const Line = ({ label, value, minus, strong }) => (
 );
 
 export default function Statement({ data, onShop }) {
-  if (!data) return <aside aria-label="Calculation" className="card side-panel" />;
+  if (!data) return <aside aria-label="Calculation" className={panelClass} />;
   const { summary, shops, month, shopId } = data;
   const largest = Math.max(1, ...shops.map((shop) => Math.abs(Number(shop.summary.grossProfit))));
   const place = shops.find((shop) => shop.id === shopId)?.name ?? 'All shops';
   return (
-    <aside aria-label="Calculation" className="card side-panel">
+    <aside aria-label="Calculation" className={panelClass}>
       <div className="flex min-h-18 flex-col justify-center border-b border-line px-5 py-3">
         <h2 className="text-2xl font-extrabold">{monthName(month)}</h2>
         <p className="text-muted">{place}</p>

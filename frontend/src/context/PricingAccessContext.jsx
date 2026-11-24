@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo } from "react";
 
-// The Cognito teammate supplies these three props after sign-in. No tokens
-// are stored here, and an unverified role is never sent to the backend.
+// The signed-in layout supplies the role and a function to get a fresh token.
+// The pricing context does not store tokens.
 const Context = createContext({
   authenticated: false,
   role: null,

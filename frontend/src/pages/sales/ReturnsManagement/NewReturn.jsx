@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import * as salesApi from '../../../services/salesDemoApi.js';
 import Icon from '../../../components/ui/Icon.jsx';
 import Modal from '../shared/Modal.jsx';

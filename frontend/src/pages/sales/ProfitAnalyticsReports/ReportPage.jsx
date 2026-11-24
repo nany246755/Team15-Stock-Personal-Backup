@@ -81,7 +81,7 @@ export default function ReportPage() {
   const select = 'select mt-1 h-12 w-full rounded-xl border-2 border-line bg-white px-4 text-lg font-semibold hover:border-midnight focus:border-midnight';
 
   return (
-    <div className="sales-grid">
+    <div className="sales-grid max-2xl:grid-cols-1">
       <main className="grid min-w-0 gap-5">
         <PageTitle icon="chart" title="Profit reports">Gross profit before overhead, from saved prices and costs. Demo data, not from the database.</PageTitle>
 
