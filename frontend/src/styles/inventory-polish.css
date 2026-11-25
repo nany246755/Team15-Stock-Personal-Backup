@@ -1,0 +1,312 @@
+
+/* Team 15 Inventory — Shared visual polish */
+
+.inventory-workspace {
+  --team-midnight: #14213d;
+  --team-marigold: #fca311;
+  --team-background: #f2f5fa;
+  --team-border: #dce4ee;
+  --team-muted: #64748b;
+
+  min-height: 100vh;
+}
+
+/* ======================================
+   ALL DROPDOWNS — SCREENS 4, 5 AND 6
+   ====================================== */
+
+.inventory-workspace select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2314213D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+
+  background-repeat: no-repeat !important;
+  background-position: right 16px center !important;
+  background-size: 17px 17px !important;
+
+  padding-right: 46px !important;
+  padding-left: 15px !important;
+  min-height: 43px;
+
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.inventory-workspace select:focus {
+  outline: none;
+  border-color: var(--team-marigold) !important;
+  box-shadow: 0 0 0 3px rgb(252 163 17 / 15%);
+}
+
+.inventory-workspace select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ======================================
+   SHARED NAVIGATION
+   ====================================== */
+
+.inventory-main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--team-midnight);
+  border-bottom: 3px solid var(--team-marigold);
+}
+
+.inventory-nav-button {
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 9px;
+  padding: 11px 16px;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.inventory-nav-button:hover {
+  background: rgb(255 255 255 / 20%);
+}
+
+.inventory-nav-button.active {
+  background: var(--team-marigold);
+  border-color: var(--team-marigold);
+  color: var(--team-midnight);
+}
+
+/* ======================================
+   SCREEN 6 — PURCHASE ORDERS
+   ====================================== */
+
+.inventory-workspace .po-page {
+  background:
+    linear-gradient(
+      180deg,
+      #e8edf6 0px,
+      #f3f6fb 360px
+    ) !important;
+}
+
+
+/* SCREEN 6 HEADER — MATCH SCREEN 5 */
+
+.inventory-workspace .po-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 22px 32px;
+  color: #14213d !important;
+}
+
+.inventory-workspace .po-header-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.inventory-workspace .po-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.inventory-workspace .po-brand-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fca311;
+  border-radius: 15px;
+  box-shadow: 0 5px 14px rgb(252 163 17 / 15%);
+}
+
+.inventory-workspace .po-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inventory-workspace .po-brand-text strong {
+  font-size: 21px;
+  font-weight: 800;
+  color: #14213d !important;
+}
+
+.inventory-workspace .po-brand-text span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.inventory-workspace .po-live-badge {
+  padding: 10px 15px;
+  border-radius: 999px;
+
+  color: #975800;
+  background: #fff6df;
+  border: 1px solid #ffdf90;
+
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .inventory-workspace .po-header {
+    padding: 16px;
+  }
+
+  .inventory-workspace .po-brand-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .inventory-workspace .po-brand-text strong {
+    font-size: 17px;
+  }
+
+  .inventory-workspace .po-live-badge {
+    padding: 8px;
+    font-size: 9px;
+  }
+}
+
+
+.inventory-workspace .po-title {
+  color: var(--team-midnight);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.inventory-workspace .po-metric {
+  border: 1px solid #dce4ee !important;
+  border-top: 4px solid var(--team-marigold) !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgb(20 33 61 / 5%);
+}
+
+.inventory-workspace .po-metric:nth-child(even) {
+  border-top-color: var(--team-midnight) !important;
+}
+
+.inventory-workspace .po-panel {
+  background: #fff !important;
+  border: 1px solid #dce4ee !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 20px rgb(20 33 61 / 5%);
+}
+
+.inventory-workspace .po-panel h3 {
+  color: var(--team-midnight);
+  font-weight: 800;
+}
+
+.inventory-workspace .po-supplier-panel {
+  padding: 16px 20px !important;
+  border-left: 4px solid var(--team-marigold) !important;
+}
+
+.inventory-workspace .po-supplier-panel h3 {
+  margin-bottom: 12px;
+}
+
+.inventory-workspace .po-supplier-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.inventory-workspace .po-supplier-table th {
+  background: #14213d !important;
+  color: white !important;
+  font-size: 11px !important;
+  letter-spacing: 0.5px;
+  padding: 12px 14px !important;
+}
+
+.inventory-workspace .po-supplier-table td {
+  padding: 11px 14px !important;
+  border-bottom: 1px solid #e8edf3 !important;
+}
+
+.inventory-workspace .po-supplier-table tbody tr:hover {
+  background: #fff7e8;
+}
+
+.inventory-workspace .po-supplier-table td:first-child {
+  font-weight: 700;
+  color: var(--team-midnight);
+}
+
+.inventory-workspace .po-refresh {
+  background: var(--team-marigold) !important;
+  color: var(--team-midnight) !important;
+  border: 1px solid var(--team-marigold) !important;
+  font-weight: 700;
+}
+
+.inventory-workspace .po-refresh:hover {
+  background: #ffb52c !important;
+}
+
+.inventory-workspace input:focus-visible,
+.inventory-workspace button:focus-visible {
+  outline: 2px solid var(--team-marigold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .inventory-main-nav {
+    padding: 10px;
+  }
+
+  .inventory-nav-button {
+    flex: 1 1 auto;
+  }
+
+  .inventory-workspace .po-supplier-panel {
+    padding: 14px !important;
+  }
+}
+
+/* SCREEN 5 — MARIGOLD REFRESH BUTTON */
+
+.inventory-workspace .shop-refresh-button {
+  background: #FCA311 !important;
+  color: #14213D !important;
+  border: 1px solid #FCA311 !important;
+
+  border-radius: 12px !important;
+  padding: 12px 20px !important;
+
+  font-size: 15px;
+  font-weight: 700 !important;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.inventory-workspace .shop-refresh-button:hover {
+  background: #FFB52C !important;
+}
+
+.inventory-workspace .shop-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

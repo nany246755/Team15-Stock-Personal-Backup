@@ -17,3 +17,7 @@ coverage/
 Thumbs.db
 .vscode/*.local.json
 *.log
+
+**/node_modules/
+**/.env
+**/team15-inventory-lambda.zip
