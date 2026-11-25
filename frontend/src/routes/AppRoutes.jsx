@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router';
+import { Navigate, Outlet, Route, Routes } from 'react-router';
 import FullPageMessage from '../components/auth/FullPageMessage.jsx';
 import NoAccess from '../components/auth/NoAccess.jsx';
 import ProtectedRoute from '../components/auth/ProtectedRoute.jsx';
@@ -9,6 +9,11 @@ import LoginPage from '../pages/auth/Login/LoginPage.jsx';
 import CashierDashboard from '../pages/dashboards/CashierDashboard/CashierDashboard.jsx';
 import OwnerDashboard from '../pages/dashboards/OwnerDashboard/OwnerDashboard.jsx';
 import ProductManagerDashboard from '../pages/dashboards/ProductManagerDashboard/ProductManagerDashboard.jsx';
+import PurchaseOrdersReceiving from '../pages/inventory/PurchaseOrdersReceiving/PurchaseOrdersReceiving.jsx';
+import ShopInventoryRequests from '../pages/inventory/ShopInventoryStockRequests/ShopInventoryRequests.jsx';
+import StockCountsAudit from '../pages/inventory/StockCountsAudit/StockCountsAudit.jsx';
+import StockTransfers from '../pages/inventory/StockTransfers/StockTransfers.jsx';
+import WarehouseInventoryReorder from '../pages/inventory/WarehouseInventoryReorder/WarehouseInventoryReorder.jsx';
 import ApprovalsCenter from '../pages/owner/OwnerApprovalsCenter/ApprovalsCenter.jsx';
 import SettingsUserManagement from '../pages/owner/SettingsUserManagement/SettingsUserManagement.jsx';
 import BulkRepricing from '../pages/products/BulkRepricing/BulkRepricing.jsx';
@@ -20,6 +25,7 @@ import ProfitAnalyticsReports from '../pages/sales/ProfitAnalyticsReports/Profit
 import ReturnsManagement from '../pages/sales/ReturnsManagement/ReturnsManagement.jsx';
 import SalesHistory from '../pages/sales/SalesHistory/SalesHistory.jsx';
 import { homeFor } from './roleHome.js';
+import '../styles/inventory-polish.css';
 
 function StartPage() {
   const { status, user } = useAuth();
@@ -48,6 +54,15 @@ export default function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route element={<ProtectedRoute roles={['OWNER', 'PRODUCT_MANAGER', 'CASHIER']}><WorkspaceLayout /></ProtectedRoute>}>
         <Route path="/dashboard" element={<DashboardEntry />} />
+        <Route element={<div className="inventory-workspace"><Outlet /></div>}>
+          <Route path="/inventory/shops" element={<ShopInventoryRequests />} />
+          <Route path="/inventory/transfers" element={<StockTransfers />} />
+          <Route path="/inventory/counts" element={<StockCountsAudit />} />
+          <Route element={<ProtectedRoute roles={['OWNER', 'PRODUCT_MANAGER']} />}>
+            <Route path="/inventory/warehouse" element={<WarehouseInventoryReorder />} />
+            <Route path="/inventory/purchase-orders" element={<PurchaseOrdersReceiving />} />
+          </Route>
+        </Route>
         <Route element={<ProtectedRoute roles={['CASHIER']} />}>
           <Route path="/sales/availability" element={<ProductAvailability />} />
           <Route path="/sales/checkout" element={<CheckoutPOS />} />

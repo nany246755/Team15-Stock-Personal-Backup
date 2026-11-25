@@ -275,27 +275,6 @@ useEffect(() => {
 
   return (
     <main className="inventory-page min-h-screen">
-      {/* Standalone preview header. Shared app navigation comes later. */}
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center
-          justify-between px-5 py-5 lg:px-8">
-          <div className="flex items-center gap-3">
-            <div className="inventory-brand-mark rounded-xl p-3">
-              <Warehouse size={23} />
-            </div>
-            <div>
-              <p className="text-lg font-bold">Team 15 Inventory</p>
-              <p className="text-xs text-slate-500">
-                Warehouse Management
-              </p>
-            </div>
-          </div>
-         <span className="inventory-demo-badge">
-           Live Inventory
-         </span>
-        </div>
-      </header>
-
       <div className="mx-auto max-w-7xl px-5 py-8 lg:px-8">
         <div className="flex flex-wrap items-start
           justify-between gap-4">
