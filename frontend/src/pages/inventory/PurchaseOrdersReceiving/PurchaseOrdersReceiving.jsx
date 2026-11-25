@@ -145,42 +145,6 @@ export default function PurchaseOrdersReceiving() {
 
   return (
    <div className="po-page" style={styles.page}>
-  
-<header className="po-header">
-  <div className="po-header-inner">
-    <div className="po-brand">
-      <div className="po-brand-icon">
-        <svg
-          width="25"
-          height="25"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#14213D"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M3 10l2-6h14l2 6" />
-          <path d="M4 10v10h16V10" />
-          <path d="M3 10c0 2 3 3 4 1 1 2 4 2 5 0 1 2 4 2 5 0 1 2 4 1 4-1" />
-          <path d="M9 20v-6h6v6" />
-        </svg>
-      </div>
-
-      <div className="po-brand-text">
-        <strong>Team 15 Inventory</strong>
-        <span>Purchase Order Management</span>
-      </div>
-    </div>
-
-    <span className="po-live-badge">
-      LIVE INVENTORY
-    </span>
-  </div>
-</header>
-
-
       <main style={styles.container}>
         <div
           style={{

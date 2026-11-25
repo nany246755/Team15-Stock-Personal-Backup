@@ -7,7 +7,6 @@ import {
   XCircle,
   AlertTriangle,
   RefreshCw,
-  Store,
   History,
   Package,
   Plus,
@@ -272,27 +271,6 @@ export default function StockCountsAudit() {
 
   return (
     <div className="sca-screen">
-      <header className="sca-header">
-        <div className="sca-container sca-header-content">
-          <div className="sca-brand">
-            <div className="sca-brand-icon">
-              <Store size={26} />
-            </div>
-
-            <div>
-              <div className="sca-brand-title">
-                Team 15 Inventory
-              </div>
-              <div className="sca-brand-subtitle">
-                Stock Counts & Audit Management
-              </div>
-            </div>
-          </div>
-
-          <span className="sca-live">LIVE INVENTORY</span>
-        </div>
-      </header>
-
       <main className="sca-container sca-main">
         <div className="sca-page-heading">
           <div>
