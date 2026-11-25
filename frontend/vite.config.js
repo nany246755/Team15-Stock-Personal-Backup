@@ -1,3 +1,4 @@
+
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -5,70 +6,97 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig(({ mode }) => {
   const env = {
     ...loadEnv(mode, process.cwd(), ""),
-    ...process.env
+    ...process.env,
   };
 
+  // =====================================
+  // PRODUCTS BACKEND
+  // =====================================
   const productsTarget =
-    env.PRODUCTS_API_PROXY_TARGET || "http://localhost:3001";
+    env.PRODUCTS_API_PROXY_TARGET ||
+    "http://localhost:3001";
 
+  // =====================================
+  // SALES BACKEND
+  // =====================================
   const salesTarget =
-    env.API_PROXY_TARGET || "http://127.0.0.1:4001";
+    env.API_PROXY_TARGET ||
+    "http://127.0.0.1:4001";
 
+  // =====================================
+  // INVENTORY BACKEND
+  // Screens 4, 5, 6, 7 and 8
+  // =====================================
+  const inventoryTarget =
+    env.INVENTORY_API_PROXY_TARGET ||
+    "http://localhost:4002";
+
+  // =====================================
+  // COGNITO / FLOCI
+  // =====================================
   const cognitoTarget =
-    env.COGNITO_PROXY_TARGET || "http://localhost:4566";
+    env.COGNITO_PROXY_TARGET ||
+    "http://localhost:4566";
 
   return {
     plugins: [
       react(),
-      tailwindcss()
+      tailwindcss(),
     ],
 
     server: {
       proxy: {
-
         // =====================================
-        // NANY - PRODUCTS LAMBDA
+        // PRODUCTS LAMBDA
         // Port 3001
         // =====================================
 
         "/api/products": {
           target: productsTarget,
-          changeOrigin: true
+          changeOrigin: true,
         },
 
         "/api/pricing": {
           target: productsTarget,
-          changeOrigin: true
+          changeOrigin: true,
         },
 
         "/api/repricing": {
           target: productsTarget,
-          changeOrigin: true
+          changeOrigin: true,
         },
 
         "/api/dashboard/products": {
           target: productsTarget,
-          changeOrigin: true
+          changeOrigin: true,
         },
-
-        // Owner Approvals and User Management
 
         "/api/owner": {
           target: productsTarget,
-          changeOrigin: true
+          changeOrigin: true,
         },
 
         // =====================================
-        // ANDRO - SALES BACKEND
+        // INVENTORY LAMBDA
+        // Port 4002
+        // =====================================
+
+        "/api/inventory": {
+          target: inventoryTarget,
+          changeOrigin: true,
+        },
+
+        // =====================================
+        // SALES BACKEND
         // Port 4001
         // =====================================
 
-        // General API fallback.
-        // Keep this AFTER the specific Products routes.
+        // Keep the general /api fallback
+        // AFTER Products and Inventory routes.
 
         "/api": {
           target: salesTarget,
-          changeOrigin: true
+          changeOrigin: true,
         },
 
         // =====================================
@@ -79,10 +107,9 @@ export default defineConfig(({ mode }) => {
         "/cognito": {
           target: cognitoTarget,
           changeOrigin: true,
-          rewrite: () => "/"
-        }
-
-      }
-    }
+          rewrite: () => "/",
+        },
+      },
+    },
   };
 });

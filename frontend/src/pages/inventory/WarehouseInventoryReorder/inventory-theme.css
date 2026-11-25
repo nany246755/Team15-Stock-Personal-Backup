@@ -1,0 +1,91 @@
+
+/* Team 15 shared visual identity — Warehouse page */
+
+.inventory-page {
+  --brand-navy: #17243d;
+  --brand-amber: #ffa914;
+  --brand-background: #f4f8fc;
+  --brand-border: #e4eaf1;
+  --brand-muted: #758398;
+
+  background: var(--brand-background);
+  color: var(--brand-navy);
+  min-height: 100vh;
+}
+
+/* Top header */
+.inventory-page > header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--brand-border);
+}
+
+.inventory-page .inventory-brand-mark {
+  background: var(--brand-amber);
+  color: var(--brand-navy);
+  box-shadow: 0 4px 12px rgba(255, 169, 20, 0.2);
+}
+
+.inventory-page .inventory-demo-badge {
+  background: #fff5d9;
+  color: #885500;
+  border: 1px solid #ffe5a0;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 12px;
+  text-transform: uppercase;
+}
+
+/* Main heading */
+.inventory-page h1,
+.inventory-page h2,
+.inventory-page h3 {
+  color: var(--brand-navy);
+}
+
+/* Summary cards and table */
+.inventory-page .inventory-stat-card,
+.inventory-page .inventory-table-card {
+  background: #ffffff;
+  border: 1px solid var(--brand-border);
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(23, 36, 61, 0.04);
+}
+
+.inventory-page .inventory-stat-card {
+  transition: box-shadow 0.2s ease;
+}
+
+.inventory-page .inventory-stat-card:hover {
+  box-shadow: 0 6px 18px rgba(23, 36, 61, 0.08);
+}
+
+/* Tabs */
+.inventory-page .inventory-active-tab {
+  border-bottom-color: var(--brand-amber);
+  color: var(--brand-navy);
+}
+
+/* Table */
+.inventory-page table thead {
+  background: #f7fafc;
+  color: #758398;
+}
+
+.inventory-page table tbody tr:hover {
+  background: #fafcff;
+}
+
+/* Form controls */
+.inventory-page input:focus,
+.inventory-page select:focus {
+  border-color: var(--brand-amber);
+  outline: 2px solid rgba(255, 169, 20, 0.13);
+  outline-offset: 0;
+}
+
+/* Accessible focus indication */
+.inventory-page button:focus-visible {
+  outline: 2px solid var(--brand-amber);
+  outline-offset: 3px;
+}

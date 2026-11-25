@@ -11,12 +11,15 @@
     "dev:products": "node --watch lambdas/products/local.js",
     "start:products": "node lambdas/products/local.js",
     "dev:sales": "node --env-file=.env --watch lambdas/sales/handler/local.js",
+    "dev:inventory": "npm --prefix lambdas/inventory run dev",
+    "start:inventory": "npm --prefix lambdas/inventory run start",
     "test": "node --test --test-concurrency=1 \"../tests/sales/backend/*.test.mjs\"",
     "testdb:start": "docker run --rm -d --name team15-test-db -e POSTGRES_PASSWORD=test -e POSTGRES_DB=team15_test -p 127.0.0.1:55432:5432 postgres:16-alpine",
     "testdb:stop": "docker stop team15-test-db"
   },
   "dependencies": {
     "aws-jwt-verify": "^5.2.1",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "pg": "^8.23.1",

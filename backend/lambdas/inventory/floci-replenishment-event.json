@@ -1,0 +1,1 @@
+{"httpMethod":"GET","path":"/api/inventory/replenishment","queryStringParameters":{"locationCode":"CENTRAL_WAREHOUSE"},"headers":{},"requestContext":{}}
