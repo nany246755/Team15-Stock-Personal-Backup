@@ -1,4 +1,5 @@
 import { pool } from "../database/database.js";
+import { createTokenVerifier } from "./cognito.js";
 
 // Authentication and authorization for the *new* pricing routes only.
 // Never trust role, actor_id, or Cognito subject sent in a request body/header.
@@ -9,14 +10,10 @@ async function getVerifier() {
   const userPoolId = process.env.COGNITO_USER_POOL_ID;
   const clientId = process.env.COGNITO_CLIENT_ID;
   if (!userPoolId || !clientId) return null;
-  if (!verifierPromise) {
-    verifierPromise = import("aws-jwt-verify").then(({ CognitoJwtVerifier }) =>
-      CognitoJwtVerifier.create({ userPoolId, clientId, tokenUse: "access" })
-    ).catch((error) => {
-      verifierPromise = null;
-      throw error;
-    });
-  }
+  // The shared check: real AWS, or Floci when COGNITO_ENDPOINT is set.
+  verifierPromise ??= Promise.resolve({
+    verify: createTokenVerifier({ userPoolId, clientId, endpoint: process.env.COGNITO_ENDPOINT })
+  });
   return verifierPromise;
 }
 

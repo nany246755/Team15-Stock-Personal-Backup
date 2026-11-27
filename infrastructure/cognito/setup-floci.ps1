@@ -68,6 +68,7 @@ Write-Host ''
 Write-Host 'Put these lines in frontend/.env.local:'
 Write-Host "VITE_COGNITO_CLIENT_ID=$clientId"
 Write-Host ''
-Write-Host 'Later, for backend/.env:'
+Write-Host 'And these in backend/.env (every Lambda uses them to check sign-ins):'
 Write-Host "COGNITO_USER_POOL_ID=$poolId"
 Write-Host "COGNITO_CLIENT_ID=$clientId"
+Write-Host "COGNITO_ENDPOINT=$Endpoint"

@@ -15,7 +15,8 @@
     "start:inventory": "npm --prefix lambdas/inventory run start",
     "test": "node --test --test-concurrency=1 \"../tests/sales/backend/*.test.mjs\"",
     "testdb:start": "docker run --rm -d --name team15-test-db -e POSTGRES_PASSWORD=test -e POSTGRES_DB=team15_test -p 127.0.0.1:55432:5432 postgres:16-alpine",
-    "testdb:stop": "docker stop team15-test-db"
+    "testdb:stop": "docker stop team15-test-db",
+    "link-users": "node scripts/linkCognitoUsers.js"
   },
   "dependencies": {
     "aws-jwt-verify": "^5.2.1",

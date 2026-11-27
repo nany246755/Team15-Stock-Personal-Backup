@@ -12,5 +12,5 @@ function timezone(name) {
 export const createConfiguredApp = (env) => createSalesApp({
   pool: createPool(env.DATABASE_URL),
   timezone: timezone(env.SHOP_TIMEZONE),
-  verifyToken: createTokenVerifier({ userPoolId: env.COGNITO_USER_POOL_ID, clientId: env.COGNITO_CLIENT_ID }),
+  verifyToken: createTokenVerifier({ userPoolId: env.COGNITO_USER_POOL_ID, clientId: env.COGNITO_CLIENT_ID, endpoint: env.COGNITO_ENDPOINT }),
 });
