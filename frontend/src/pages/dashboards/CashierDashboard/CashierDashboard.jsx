@@ -22,7 +22,7 @@ function Loading() {
 
 // The cashier's start page. Opening it again (for example after a sale) always reads fresh numbers.
 export default function CashierDashboard() {
-  const { user } = useAuth();
+  const { api } = useAuth();
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [refreshing, setRefreshing] = useState(false);
@@ -33,7 +33,7 @@ export default function CashierDashboard() {
     const call = ++latest.current;
     setRefreshing(true);
     try {
-      const next = await getCashierDashboard(user);
+      const next = await getCashierDashboard(api);
       if (call !== latest.current) return;
       setData(next);
       setUpdatedAt(new Date().toISOString());
@@ -43,7 +43,7 @@ export default function CashierDashboard() {
     } finally {
       if (call === latest.current) setRefreshing(false);
     }
-  }, [user]);
+  }, [api]);
 
   useEffect(() => {
     load();
@@ -63,7 +63,6 @@ export default function CashierDashboard() {
         <>
           <CashierHeader cashier={data.cashier} shop={data.shop} day={data.day} refreshing={refreshing} onRefresh={load}
             updatedAt={updatedAt && clockTime(updatedAt, data.day.timezone)} />
-          <p className="-mt-2 text-sm text-muted">Demo data. Nothing here is read from the database yet.</p>
           <CashierSummaryCards today={data.today} />
           <CashierQuickActions />
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_26rem]">

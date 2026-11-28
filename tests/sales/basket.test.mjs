@@ -60,3 +60,10 @@ test('a cleared basket can be restored', () => {
   const { lines } = add(emptyBasket, milk);
   assert.deepEqual(basketReducer(emptyBasket, { type: 'restore', lines }).lines, lines);
 });
+
+test('a price the backend refused is replaced in the basket before paying again', () => {
+  const start = { lines: [{ id: 'a', sellingPrice: '10.00', quantity: 2 }, { id: 'b', sellingPrice: '5.00', quantity: 1 }], notice: '', lastId: 'b' };
+  const after = basketReducer(start, { type: 'reprice', prices: [{ productId: 'a', unitPrice: '12.00', name: 'A' }] });
+  assert.deepEqual(after.lines.map(({ id, sellingPrice }) => [id, sellingPrice]), [['a', '12.00'], ['b', '5.00']]);
+  assert.equal(basketTotal(after.lines), 2900);
+});

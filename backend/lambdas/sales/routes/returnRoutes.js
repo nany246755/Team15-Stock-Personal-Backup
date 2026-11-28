@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requirePermission } from '../../../shared/auth/authenticate.js';
+import { requireOwner, requirePermission } from '../../../shared/auth/authenticate.js';
 
 export function returnRoutes(controller) {
   const router = Router();
@@ -7,5 +7,8 @@ export function returnRoutes(controller) {
   router.post('/', controller.request);
   router.get('/', controller.list);
   router.get('/:id', controller.get);
+  // Only the Owner decides. A cashier can never approve a refund.
+  router.post('/:id/approve', requireOwner, controller.approve);
+  router.post('/:id/reject', requireOwner, controller.reject);
   return router;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import * as salesApi from '../../../services/salesDemoApi.js';
+import { useSalesApi } from '../../../hooks/useSalesApi.js';
 import Icon from '../../../components/ui/Icon.jsx';
 import Modal from '../shared/Modal.jsx';
 import PageTitle from '../shared/PageTitle.jsx';
@@ -10,6 +10,7 @@ import ReturnSummary from './ReturnSummary.jsx';
 import { draftItems, missingStep, returnNumber, unitsOf } from './returns.js';
 
 export default function NewReturn({ tabs, onSent, onShowRequests }) {
+  const salesApi = useSalesApi();
   const [params, setParams] = useSearchParams();
   const [loadedSale, setLoadedSale] = useState(null);
   const [draft, setDraft] = useState({});
@@ -36,7 +37,7 @@ export default function NewReturn({ tabs, onSent, onShowRequests }) {
       .then((found) => current && load(found))
       .catch((problem) => current && setError(problem.message));
     return () => { current = false; };
-  }, [saleId]);
+  }, [saleId, salesApi]);
 
   // Going back and opening the same sale again keeps what was filled in.
   function load(next) {
@@ -95,7 +96,7 @@ export default function NewReturn({ tabs, onSent, onShowRequests }) {
   return (
     <div className={`sales-grid ${units ? 'max-lg:pb-28' : ''}`}>
       <main className="grid min-w-0 gap-5">
-        <PageTitle icon="return" title="Returns">Only sales made in this shop. Demo data, nothing is saved to the database.</PageTitle>
+        <PageTitle icon="return" title="Returns">Only sales made in this shop.</PageTitle>
         {tabs}
         {error && (
           <p role="alert" className="flex items-center gap-3 rounded-xl border border-error/30 bg-white px-5 py-3.5 text-lg font-semibold text-error">

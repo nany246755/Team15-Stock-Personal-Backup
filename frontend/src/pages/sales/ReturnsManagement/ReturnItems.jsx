@@ -20,7 +20,7 @@ function ReturnItem({ item, value, disabled, onChange }) {
     <li className={`border-t border-line px-5 py-4 ${quantity ? 'bg-marigold-wash' : ''}`}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className={`flex min-w-48 flex-1 items-center gap-4 ${left ? '' : 'opacity-55'}`}>
-          <ProductArt category={item.category} />
+          <ProductArt name={item.name} category={item.category} />
           <div className="min-w-0">
             <p className="text-lg leading-snug font-bold">{item.name}</p>
             <p className="text-sm text-muted tabular-nums">{formatMoney(toCents(item.sellingPrice))} each. {history(item)}</p>

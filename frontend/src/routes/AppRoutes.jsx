@@ -22,6 +22,7 @@ import ProductDetailsPricing from '../pages/products/ProductDetailsPricing/Produ
 import CheckoutPOS from '../pages/sales/CheckoutPOS/CheckoutPOS.jsx';
 import ProductAvailability from '../pages/sales/ProductAvailability/ProductAvailability.jsx';
 import ProfitAnalyticsReports from '../pages/sales/ProfitAnalyticsReports/ProfitAnalyticsReports.jsx';
+import ReturnApprovals from '../pages/sales/ReturnApprovals/ReturnApprovals.jsx';
 import ReturnsManagement from '../pages/sales/ReturnsManagement/ReturnsManagement.jsx';
 import SalesHistory from '../pages/sales/SalesHistory/SalesHistory.jsx';
 import { homeFor } from './roleHome.js';
@@ -80,6 +81,7 @@ export default function AppRoutes() {
           <Route path="/owner/approvals" element={<ApprovalsCenter />} />
           <Route path="/owner/settings" element={<SettingsUserManagement />} />
           <Route path="/sales/reports" element={<ProfitAnalyticsReports />} />
+          <Route path="/owner/returns" element={<ReturnApprovals />} />
         </Route>
       </Route>
       <Route path="/no-access" element={<ProtectedRoute><NoAccess /></ProtectedRoute>} />

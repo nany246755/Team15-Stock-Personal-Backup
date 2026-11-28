@@ -154,6 +154,8 @@ test('each role starts on its own page and returns only to its own pages', async
   assert.equal(canOpen('CASHIER', '/sales/returns?sale=1'), true);
   assert.equal(canOpen('OWNER', '/sales/history'), false);
   assert.equal(canOpen('CASHIER', '/sales/reports'), false);
+  assert.equal(canOpen('OWNER', '/owner/returns'), true, 'the Owner decides returns');
+  assert.equal(canOpen('CASHIER', '/owner/returns'), false, 'a cashier never approves a refund');
   assert.equal(canOpen('CASHIER', '/products/catalogue'), false);
   assert.equal(canOpen('OWNER', '/owner/approvals'), true);
   assert.equal(canOpen('PRODUCT_MANAGER', '/products/details?sku=HOU-001'), true);

@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import warehouseRoutes from "./routes/warehouse.routes.js";
+import { attachSignedInUser } from "./middleware/attachSignedInUser.js";
 
 
 const app = express();
@@ -31,6 +32,9 @@ app.use("/api/inventory", (req, res, next) => {
   }
   next();
 });
+
+// Who is signed in, from the shared Cognito check. Owner-only actions read req.auth.
+app.use("/api/inventory", attachSignedInUser);
 
 app.use("/api/inventory", warehouseRoutes);
 
