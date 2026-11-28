@@ -32,7 +32,7 @@ export default function OrderSummary({ lines, lastId, busy, onQuantity, onRemove
         <ul className="flex-1 divide-y divide-line lg:overflow-y-auto">
           {lines.map((line) => (
             <li key={line.id} className={`flex gap-4 px-5 py-4 ${line.id === lastId ? 'bg-marigold-wash' : ''}`}>
-              <ProductArt category={line.category} />
+              <ProductArt name={line.name} category={line.category} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
                   <p className="pt-0.5 text-lg leading-snug font-bold">{line.name}</p>

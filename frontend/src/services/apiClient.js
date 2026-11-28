@@ -24,7 +24,7 @@ export function createApiClient({ baseUrl = '/api', getAccessToken, refresh, onS
     }
   }
 
-  async function request(method, path, options) {
+  async function request(method, path, options, read = (response) => response.json()) {
     let response = await send(method, path, options, await getAccessToken());
     // The token may have ended a moment ago: refresh once and try again.
     if (response.status === 401) {
@@ -36,13 +36,17 @@ export function createApiClient({ baseUrl = '/api', getAccessToken, refresh, onS
       throw new ApiError(401, { code: 'UNAUTHENTICATED', message: 'Your session ended. Sign in again.' });
     }
     if (response.status === 204) return null;
-    const data = await response.json().catch(() => null);
-    if (!response.ok) throw new ApiError(response.status, data?.error);
-    return data;
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      throw new ApiError(response.status, data?.error);
+    }
+    return read(response).catch(() => null);
   }
 
   return {
     get: (path, query) => request('GET', path, { query }),
+    // For downloads such as a CSV report.
+    getText: (path, query) => request('GET', path, { query }, (response) => response.text()),
     post: (path, body) => request('POST', path, { body }),
     delete: (path) => request('DELETE', path),
   };

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import * as reportsApi from '../../../services/salesDemoReports.js';
+import { useSalesApi } from '../../../hooks/useSalesApi.js';
 import Icon from '../../../components/ui/Icon.jsx';
 import { formatMoney, toCents } from '../shared/money.js';
 import PageTitle from '../shared/PageTitle.jsx';
@@ -29,6 +29,7 @@ const Tile = ({ label, value, children }) => (
 );
 
 export default function ReportPage() {
+  const reportsApi = useSalesApi();
   const now = currentMonth();
   const [month, setMonth] = useState(now);
   const [shopId, setShopId] = useState('');
@@ -54,7 +55,7 @@ export default function ReportPage() {
       .catch((problem) => current && setError(problem.message))
       .finally(() => current && setLoading(false));
     return () => { current = false; };
-  }, [month, shopId, attempt]);
+  }, [month, shopId, attempt, reportsApi]);
 
   async function download() {
     setExporting(true);
@@ -77,13 +78,13 @@ export default function ReportPage() {
   const months = data?.months ?? [];
   const summary = data?.summary;
   const before = data?.previous.summary;
-  const period = data && periodLabel(data.previous);
+  const period = data && periodLabel(data.previous, data.timezone);
   const select = 'select mt-1 h-12 w-full rounded-xl border-2 border-line bg-white px-4 text-lg font-semibold hover:border-midnight focus:border-midnight';
 
   return (
     <div className="sales-grid max-2xl:grid-cols-1">
       <main className="grid min-w-0 gap-5">
-        <PageTitle icon="chart" title="Profit reports">Gross profit before overhead, from saved prices and costs. Demo data, not from the database.</PageTitle>
+        <PageTitle icon="chart" title="Profit reports">Gross profit before overhead, from saved prices and costs.</PageTitle>
 
         <div className="card grid gap-4 p-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:p-5">
           <label className="font-semibold">Month
@@ -94,7 +95,7 @@ export default function ReportPage() {
           <label className="font-semibold">Shop
             <select value={shopId} onChange={(event) => setShopId(event.target.value)} className={select}>
               <option value="">All shops</option>
-              {reportsApi.shops.map((shop) => <option key={shop.id} value={shop.id}>{shop.name}</option>)}
+              {(data?.shops ?? []).map((shop) => <option key={shop.id} value={shop.id}>{shop.name}</option>)}
             </select>
           </label>
           <button type="button" className="btn-outline min-h-12 text-lg" disabled={exporting || !data?.products.length} onClick={download}>

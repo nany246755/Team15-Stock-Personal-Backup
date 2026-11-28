@@ -5,7 +5,7 @@ import ProductArt from '../../../components/ui/ProductArt.jsx';
 import { conditionLabel, dateTime, outcome, returnNumber, statuses, valueOf } from './returns.js';
 
 export function Status({ value }) {
-  const { label, icon, style } = statuses[value];
+  const { label, icon, style } = statuses[value] ?? { label: value, icon: 'history', style: 'bg-counter text-midnight' };
   return (
     <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-bold whitespace-nowrap ${style}`}>
       <Icon name={icon} className="size-4" />{label}
@@ -19,7 +19,7 @@ const notes = {
   REJECTED: 'The Owner rejected this return. Stock did not change.',
 };
 
-export default function ReturnDetails({ request, onClose }) {
+export default function ReturnDetails({ request, onClose, showShop = false, actions = null }) {
   return (
     <>
       <div className="flex min-h-18 items-center justify-between gap-3 border-b border-line px-5 py-3">
@@ -32,14 +32,15 @@ export default function ReturnDetails({ request, onClose }) {
       <div className="flex-1 lg:overflow-y-auto">
         <div className="border-b border-line px-5 py-4">
           <Status value={request.status} />
-          <p className="mt-2">{notes[request.status]}</p>
+          <p className="mt-2">{notes[request.status] ?? ''}</p>
         </div>
         <dl className="grid gap-3 border-b border-line px-5 py-4">
+          {showShop && request.shopName && <Fact icon="home" label="Shop">{request.shopName}</Fact>}
           <Fact icon="store" label="Original receipt">{returnNumber(request.saleId)}</Fact>
           <Fact icon="user" label="Requested by">{request.requestedBy}, {dateTime(request.requestedAt)}</Fact>
           <Fact icon="return" label="Reason">{request.reason}</Fact>
           {request.reviewedBy && (
-            <Fact icon={statuses[request.status].icon} label="Owner decision">
+            <Fact icon={statuses[request.status]?.icon ?? 'history'} label="Owner decision">
               {request.reviewedBy}, {dateTime(request.reviewedAt)}
               {request.decisionReason && <span className="block font-normal">{request.decisionReason}</span>}
             </Fact>
@@ -48,7 +49,7 @@ export default function ReturnDetails({ request, onClose }) {
         <ul className="divide-y divide-line">
           {request.items.map((item) => (
             <li key={item.id} className="flex items-center gap-4 px-5 py-3.5">
-              <ProductArt category={item.category} />
+              <ProductArt name={item.name} category={item.category} />
               <div className="min-w-0 flex-1">
                 <p className="text-lg leading-snug font-bold">{item.quantity} × {item.name}</p>
                 <p className="text-sm text-muted">{conditionLabel(item.condition)}. {outcome(item, request.status)}.</p>
@@ -57,6 +58,7 @@ export default function ReturnDetails({ request, onClose }) {
             </li>
           ))}
         </ul>
+        {actions}
       </div>
 
       <p className="flex items-baseline justify-between gap-4 bg-midnight p-5 text-white">

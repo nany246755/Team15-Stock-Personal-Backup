@@ -5,7 +5,7 @@ import { writeAudit } from '../../../shared/utils/auditLog.js';
 import { toCursor } from '../models/paging.js';
 import { sameReturn, toReturn } from '../models/return.js';
 
-export function createReturnService({ pool, transaction, returns, sales }) {
+export function createReturnService({ pool, transaction, returns, sales, stock }) {
   // Waiting and approved requests count too, so several requests can never return more than was sold.
   function checkQuantities(items, saleLines) {
     const sold = new Map(saleLines.map((line) => [line.saleItemId, line]));
@@ -72,5 +72,67 @@ export function createReturnService({ pool, transaction, returns, sales }) {
     return read(pool, found);
   }
 
-  return { request, list, get };
+  // Only a waiting request can be decided, and only once.
+  async function lockWaiting(client, id) {
+    const found = await returns.lockForDecision(client, id);
+    if (!found) throw new AppError(404, 'NOT_FOUND', 'This return does not exist.');
+    if (found.status !== 'PENDING') {
+      throw new AppError(409, 'INVALID_STATE', `This return was already ${found.status === 'REJECTED' ? 'rejected' : 'processed'}.`);
+    }
+    return found;
+  }
+
+  // Adds up each product, so one product never appears twice in a stock change.
+  const byProduct = (lines) => [...Map.groupBy(lines, ({ productId }) => productId)].map(([productId, group]) => {
+    const quantity = group.reduce((sum, line) => sum + line.quantity, 0);
+    const cost = group.reduce((sum, line) => sum + Number(line.unitCost) * line.quantity, 0) / quantity;
+    return { productId, quantity, unitCost: cost.toFixed(4) };
+  });
+
+  // The Owner approves: the return is processed at once. Good items go back on the original shop's shelf,
+  // damaged or expired ones are kept apart in damaged_stock for Inventory to inspect.
+  async function approve(user, id, { decisionReason }) {
+    return transaction(async (client) => {
+      const found = await lockWaiting(client, id);
+      const lines = await returns.findItemsToProcess(client, id);
+      const good = lines.filter(({ condition }) => condition === 'RESELLABLE');
+      const damaged = lines.filter(({ condition }) => condition !== 'RESELLABLE');
+
+      const restock = byProduct(good).map((item) => ({ ...item, returnId: id, actorId: user.id }));
+      if (restock.length) await stock.lockStock(client, found.shopId, restock.map(({ productId }) => productId));
+      await stock.restockReturned(client, found.shopId, restock);
+      await returns.markRestocked(client, id, found.shopId, good.map(({ saleItemId }) => saleItemId));
+      await stock.addDamaged(client, { shopId: found.shopId, returnId: id, actorId: user.id, items: byProduct(damaged) });
+      await returns.setDecision(client, { id, status: 'PROCESSED', ownerId: user.id, decisionReason });
+
+      const units = (group) => group.reduce((sum, { quantity }) => sum + quantity, 0);
+      await writeAudit(client, {
+        actorId: user.id, shopId: found.shopId, operation: 'RETURN_PROCESSED', entityType: 'SALE_RETURN', entityId: id,
+        metadata: { saleId: found.saleId, restocked: units(good), keptApart: units(damaged), decisionReason },
+      });
+      await addEvent(client, {
+        type: 'ReturnProcessed', aggregateId: id, shopId: found.shopId,
+        payload: { returnId: id, saleId: found.saleId, shopId: found.shopId, restocked: byProduct(good), damaged: byProduct(damaged) },
+      });
+      return read(client, await returns.findById(client, id, null));
+    });
+  }
+
+  // The Owner rejects: nothing changes in stock, and the reason is kept.
+  async function reject(user, id, { decisionReason }) {
+    return transaction(async (client) => {
+      const found = await lockWaiting(client, id);
+      await returns.setDecision(client, { id, status: 'REJECTED', ownerId: user.id, decisionReason });
+      await writeAudit(client, {
+        actorId: user.id, shopId: found.shopId, operation: 'RETURN_REJECTED', entityType: 'SALE_RETURN', entityId: id,
+        metadata: { saleId: found.saleId, decisionReason },
+      });
+      await addEvent(client, {
+        type: 'ReturnRejected', aggregateId: id, shopId: found.shopId, payload: { returnId: id, saleId: found.saleId, shopId: found.shopId },
+      });
+      return read(client, await returns.findById(client, id, null));
+    });
+  }
+
+  return { request, list, get, approve, reject };
 }

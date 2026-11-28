@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
-import * as salesApi from '../../../services/salesDemoApi.js';
+import { useSalesApi } from '../../../hooks/useSalesApi.js';
 import { basketReducer, basketTotal, emptyBasket } from './basket.js';
 import { formatMoney } from '../shared/money.js';
 import Icon from '../../../components/ui/Icon.jsx';
@@ -15,6 +15,7 @@ const field = 'h-14 w-full rounded-xl border-2 bg-white pr-4 pl-14 text-lg place
 const fieldIcon = 'pointer-events-none absolute top-1/2 left-4 size-7 -translate-y-1/2';
 
 export default function CheckoutPOS() {
+  const salesApi = useSalesApi();
   const [basket, dispatch] = useReducer(basketReducer, savedBasket);
   const [barcode, setBarcode] = useState('');
   const [scanning, setScanning] = useState(false);
@@ -62,11 +63,12 @@ export default function CheckoutPOS() {
       }
     }, query ? 150 : 0);
     return () => { current = false; clearTimeout(timer); };
-  }, [query, hold, reload]);
+  }, [query, hold, reload, salesApi]);
 
   // Keep the scanner ready, without opening the keyboard on touch screens.
   function focusScan() {
-    if (window.matchMedia('(pointer: fine)').matches) scanInput.current?.focus();
+    // preventScroll: the scanner still types into the box, but the page stays where the cashier is.
+    if (window.matchMedia('(pointer: fine)').matches) scanInput.current?.focus({ preventScroll: true });
   }
 
   const notify = (notice) => dispatch({ type: 'notice', notice });
@@ -132,11 +134,19 @@ export default function CheckoutPOS() {
   });
 
   const completeSale = (payment) => run(async () => {
-    const completed = await salesApi.checkout({
-      requestId: hold.checkoutRequestId,
-      reservationId: hold.id,
-      ...payment,
-    });
+    let completed;
+    try {
+      completed = await salesApi.checkout({
+        requestId: hold.checkoutRequestId,
+        reservationId: hold.id,
+        ...payment,
+        // The backend sells only at the prices the customer saw, so it can refuse a price that changed.
+        prices: basket.lines.map(({ id, sellingPrice }) => ({ productId: id, unitPrice: sellingPrice })),
+      });
+    } catch (error) {
+      if (error.code === 'PRICE_CHANGED') dispatch({ type: 'reprice', prices: error.details?.items ?? [] });
+      throw error;
+    }
     setSale(completed);
     setHold(null);
     setUndoLines(null);
@@ -158,7 +168,7 @@ export default function CheckoutPOS() {
     <div className={count > 0 ? 'max-lg:pb-28' : ''}>
       <div className="sales-grid">
         <main className="grid min-w-0 gap-5">
-          <PageTitle icon="cart" title="Checkout">Demo data. Nothing is saved to the database.</PageTitle>
+          <PageTitle icon="cart" title="Checkout">Sell from your shop's stock.</PageTitle>
 
           <div className="card grid gap-3 p-4 sm:p-5">
             <form onSubmit={scan} className="flex gap-3">

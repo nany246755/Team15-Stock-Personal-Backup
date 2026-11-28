@@ -44,3 +44,13 @@ export const sameReturn = (first, firstItems, input) =>
 export function toReturn({ requestedById, requestId, cursorTime, ...found }, lines) {
   return { ...found, value: totalOf(lines), items: lines.map(({ returnId, ...line }) => line) };
 }
+
+// The Owner's decision. A rejection must say why; an approval may add a note.
+export function parseDecision(body, { reasonRequired }) {
+  const value = body?.decisionReason;
+  if (value !== undefined && value !== null && typeof value !== 'string') throw invalid('decisionReason must be text.');
+  const decisionReason = (value ?? '').trim();
+  if (reasonRequired && !decisionReason) throw invalid('Write why the return is rejected.');
+  if (decisionReason.length > MAX_REASON) throw invalid(`The reason can have at most ${MAX_REASON} characters.`);
+  return { decisionReason: decisionReason || null };
+}

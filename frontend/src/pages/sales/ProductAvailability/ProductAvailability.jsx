@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { listProducts } from '../../../services/salesDemoApi.js';
+import { useSalesApi } from '../../../hooks/useSalesApi.js';
 import { STOCK_STATUS, stockStatus } from '../../dashboards/CashierDashboard/cashierDashboard.js';
 import Icon from '../../../components/ui/Icon.jsx';
 import { formatMoney, toCents } from '../shared/money.js';
@@ -16,6 +16,7 @@ function Status({ product }) {
 
 // Read only: stock in the cashier's own shop. Nothing can be changed here; Inventory (Zeinab) changes stock.
 export default function ProductAvailability() {
+  const salesApi = useSalesApi();
   const [search, setSearch] = useState('');
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,7 +28,7 @@ export default function ProductAvailability() {
     setLoading(true);
     const timer = setTimeout(async () => {
       try {
-        const found = await listProducts(search);
+        const found = await salesApi.listProducts(search);
         if (!current) return;
         setProducts(found);
         setError('');
@@ -38,11 +39,11 @@ export default function ProductAvailability() {
       }
     }, 200);
     return () => { current = false; clearTimeout(timer); };
-  }, [search, attempt]);
+  }, [search, attempt, salesApi]);
 
   return (
     <main className="mx-auto grid max-w-[92rem] gap-6 px-4 py-6 sm:px-8">
-      <PageTitle icon="search" title="Product availability">Stock in your shop. View only. Demo data, not from the database.</PageTitle>
+      <PageTitle icon="search" title="Product availability">Stock in your shop. View only.</PageTitle>
 
       <div className="card p-5">
         <label htmlFor="availability-search" className="sr-only">Search by name, SKU or barcode</label>

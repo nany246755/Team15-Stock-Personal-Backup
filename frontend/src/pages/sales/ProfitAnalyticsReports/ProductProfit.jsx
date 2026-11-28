@@ -50,7 +50,7 @@ export default function ProductProfit({ rows, loading }) {
                 <tr key={row.id} className="border-t border-line">
                   <th scope="row" className="py-3 pl-5 text-left font-normal">
                     <span className="flex items-center gap-4">
-                      <ProductArt category={row.category} className="size-12 @max-md:hidden" />
+                      <ProductArt name={row.name} category={row.category} className="size-12 @max-md:hidden" />
                       <span className="min-w-0">
                         <span className="block text-lg leading-snug font-bold">{row.name}</span>
                         <span className="block text-sm text-muted">{row.sku}</span>

@@ -9,10 +9,13 @@ const asDate = (month) => {
 export const monthName = (month) => asDate(month).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 export const monthShort = (month) => asDate(month).toLocaleDateString('en-US', { month: 'short' });
 
-export function periodLabel({ from, to }) {
-  const last = new Date(to.getTime() - 1);
-  const month = from.toLocaleDateString('en-US', { month: 'short' });
-  return `${from.getDate()}–${last.getDate()} ${month}`;
+// "1–27 Oct". The backend sends the dates as text; the days are counted in the shop's timezone.
+export function periodLabel({ from, to }, timeZone) {
+  const start = new Date(from);
+  const last = new Date(new Date(to).getTime() - 1);
+  const day = (date) => new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone }).format(date);
+  const month = start.toLocaleDateString('en-US', { month: 'short', timeZone });
+  return `${day(start)}–${day(last)} ${month}`;
 }
 
 // Change in percent. Null when there is nothing meaningful to compare with.

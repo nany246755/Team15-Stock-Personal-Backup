@@ -15,7 +15,7 @@ $env:AWS_SECRET_ACCESS_KEY = 'test'
 $env:AWS_DEFAULT_REGION = $Region
 
 # Windows PowerShell 5 stops on any text the AWS CLI writes to its error output and hides it,
-# so errors are collected here and shown in full.
+# so errors are collected here and shown in full. 
 function Invoke-Cognito {
   $previous = $ErrorActionPreference
   $ErrorActionPreference = 'Continue'

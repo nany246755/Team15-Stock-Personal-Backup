@@ -1,4 +1,4 @@
-import { parseReturn, parseReturnsQuery } from '../models/return.js';
+import { parseDecision, parseReturn, parseReturnsQuery } from '../models/return.js';
 import { idFromPath } from '../models/validation.js';
 
 export const createReturnController = (service) => ({
@@ -9,6 +9,15 @@ export const createReturnController = (service) => ({
 
   async list(req, res) {
     res.json(await service.list(req.user, parseReturnsQuery(req.query)));
+  },
+
+  // Owner only (see the routes).
+  async approve(req, res) {
+    res.json(await service.approve(req.user, idFromPath(req.params.id), parseDecision(req.body, { reasonRequired: false })));
+  },
+
+  async reject(req, res) {
+    res.json(await service.reject(req.user, idFromPath(req.params.id), parseDecision(req.body, { reasonRequired: true })));
   },
 
   async get(req, res) {

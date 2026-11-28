@@ -236,11 +236,13 @@ export default function ApprovalsCenter() {
         {[
           ["Pricing approvals", "Products Lambda", live ? "Connected: read, review and apply repricing batches through protected endpoints." : "This page's planned live source: submitted repricing batches."],
           ["Stock & purchasing", "Inventory Lambda", "Purchase, replenishment and stock-transfer workflows belong to Zeinab."],
-          ["Returns & sales", "Sales Lambda", "Sales/return exceptions belong to Andro's protected workflow."]
+          ["Returns & sales", "Sales Lambda", "Approve or reject customer returns sent by cashiers. Approving updates stock at once."]
         ].map(([title, owner, description], index) => <div key={title} className="rounded-2xl border border-brand-border bg-white p-5 shadow-sm">
           <div className="flex items-center gap-2"><span className={`rounded-lg p-2 ${index === 0 ? "bg-amber-50 text-amber-700" : "bg-slate-100 text-slate-400"}`}>{index === 0 ? <Tags size={18} /> : <LockKeyhole size={18} />}</span><p className="font-bold text-brand-navy">{title}</p></div>
           <p className="mt-3 text-xs font-bold text-brand-blue">{owner}</p><p className="mt-2 text-xs leading-5 text-brand-muted">{description}</p>
-          <p className="mt-3 text-[11px] font-semibold text-slate-500">{index === 0 ? (live ? "Live integration" : "Frontend preview ready") : "Integration coming later"} <ArrowRight size={12} className="inline" /></p>
+          {index === 2
+            ? <Link to="/owner/returns" className="mt-3 inline-block text-[11px] font-semibold text-brand-blue hover:underline">Open return approvals <ArrowRight size={12} className="inline" /></Link>
+            : <p className="mt-3 text-[11px] font-semibold text-slate-500">{index === 0 ? (live ? "Live integration" : "Frontend preview ready") : "Integration coming later"} <ArrowRight size={12} className="inline" /></p>}
         </div>)}
       </section>
 

@@ -74,3 +74,39 @@ export async function findLines(client, returnIds) {
   );
   return rows;
 }
+
+// The Owner's decision locks the request, so two decisions on the same return wait for each other.
+export async function lockForDecision(client, id) {
+  const { rows } = await client.query('SELECT id, status, branch_id AS "shopId", sale_id AS "saleId" FROM sale_returns WHERE id = $1 FOR UPDATE', [id]);
+  return rows[0];
+}
+
+// What comes back, with the cost saved at the sale, so restocked units keep their real cost.
+export async function findItemsToProcess(client, returnId) {
+  const { rows } = await client.query(
+    `SELECT ri.sale_item_id AS "saleItemId", i.product_id AS "productId", ri.quantity, ri.condition,
+            i.unit_cost_at_sale AS "unitCost"
+       FROM return_items ri JOIN sale_items i ON i.id = ri.sale_item_id
+      WHERE ri.sale_return_id = $1 ORDER BY i.product_id, ri.sale_item_id`,
+    [returnId],
+  );
+  return rows;
+}
+
+export async function markRestocked(client, returnId, shopId, saleItemIds) {
+  if (saleItemIds.length === 0) return;
+  await client.query(
+    `UPDATE return_items SET restock_quantity = quantity, restock_branch_id = $2
+      WHERE sale_return_id = $1 AND sale_item_id = ANY($3::uuid[])`,
+    [returnId, shopId, saleItemIds],
+  );
+}
+
+export async function setDecision(client, { id, status, ownerId, decisionReason }) {
+  await client.query(
+    `UPDATE sale_returns SET status = $2, approved_by = $3, reviewed_at = NOW(), decision_reason = $4,
+            processed_at = CASE WHEN $2 = 'PROCESSED' THEN NOW() ELSE processed_at END
+      WHERE id = $1`,
+    [id, status, ownerId, decisionReason],
+  );
+}

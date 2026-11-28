@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import * as salesApi from '../../../services/salesDemoApi.js';
+import { useSalesApi } from '../../../hooks/useSalesApi.js';
 import Icon from '../../../components/ui/Icon.jsx';
 import Modal from '../shared/Modal.jsx';
 import PageTitle from '../shared/PageTitle.jsx';
@@ -14,6 +14,7 @@ const PAGE = 20;
 const nothing = { sales: [], summary: { count: 0, units: 0, amount: '0', cash: '0', card: '0' }, paymentMethod: '' };
 
 export default function SalesHistory() {
+  const salesApi = useSalesApi();
   const [filters, setFilters] = useState({ ...presetRange('week'), paymentMethod: '', search: '' });
   const [limit, setLimit] = useState(PAGE);
   const [{ sales, summary, paymentMethod }, setData] = useState(nothing);
@@ -37,7 +38,7 @@ export default function SalesHistory() {
       if (!window.matchMedia('(min-width: 64rem)').matches) setDialogOpen(true);
     }).catch((problem) => { if (current) setError(problem.message); });
     return () => { current = false; };
-  }, [linkedId]);
+  }, [linkedId, salesApi]);
 
   const invalidRange = Boolean(filters.from && filters.to && filters.from > filters.to);
 
@@ -63,7 +64,7 @@ export default function SalesHistory() {
       }
     }, 150);
     return () => { current = false; clearTimeout(timer); };
-  }, [filters, limit, invalidRange, attempt]);
+  }, [filters, limit, invalidRange, attempt, salesApi]);
 
   function changeFilters(change) {
     setFilters((current) => ({ ...current, ...change }));
@@ -80,7 +81,7 @@ export default function SalesHistory() {
   return (
     <div className="sales-grid">
       <main className="grid min-w-0 gap-5">
-        <PageTitle icon="history" title="Sales history">Completed sales in this shop. Demo data, not from the database.</PageTitle>
+        <PageTitle icon="history" title="Sales history">Completed sales in this shop.</PageTitle>
 
         <PeriodSummary summary={summary} paymentMethod={paymentMethod} />
         <Filters filters={filters} invalidRange={invalidRange} onChange={changeFilters} />

@@ -28,7 +28,7 @@ export default function SaleDetails({ sale, onClose }) {
         <ul className="divide-y divide-line">
           {sale.items.map((item) => (
             <li key={item.id} className="flex items-center gap-4 px-5 py-3.5">
-              <ProductArt category={item.category} />
+              <ProductArt name={item.name} category={item.category} />
               <div className="min-w-0 flex-1">
                 <p className="text-lg leading-snug font-bold">{item.name}</p>
                 <p className="text-sm text-muted tabular-nums">{item.quantity} × {formatMoney(toCents(item.sellingPrice))}</p>

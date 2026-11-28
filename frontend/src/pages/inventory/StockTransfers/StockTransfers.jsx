@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRightLeft,
   ArrowRight,
@@ -14,6 +14,10 @@ import {
 } from "lucide-react";
 
 import "../WarehouseInventoryReorder/inventory-theme.css";
+import { useAuth } from "../../../hooks/useAuth.js";
+import NewTransferForm from "./NewTransferForm.jsx";
+import TransferActions from "./TransferActions.jsx";
+import { createTransferApi } from "./transferApi.js";
 
 const API_BASE = (
   import.meta.env.VITE_INVENTORY_API_BASE_URL ||
@@ -91,6 +95,11 @@ const cellStyle = {
 };
 
 export default function StockTransfers() {
+  // Actions are sent with the signed-in user's token; only the Owner may run them (the backend checks).
+  const { user, getAccessToken } = useAuth();
+  const isOwner = user?.role === "OWNER";
+  const transferApi = useMemo(() => createTransferApi(getAccessToken), [getAccessToken]);
+  const [showForm, setShowForm] = useState(false);
   const [data, setData] = useState({
     summary: {},
     locations: [],
@@ -104,6 +113,11 @@ export default function StockTransfers() {
   const [search, setSearch] = useState("");
   const [kind, setKind] = useState("ALL");
   const [selected, setSelected] = useState(null);
+
+  // After an action the list reloads; keep showing the same transfer with its new status.
+  useEffect(() => {
+    setSelected((current) => (current ? data.transfers.find((transfer) => transfer.id === current.id) ?? null : null));
+  }, [data.transfers]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -256,16 +270,33 @@ export default function StockTransfers() {
             </p>
           </div>
 
-          <button
-            type="button"
-            className="shop-refresh-button"
-            onClick={() => setReload((n) => n + 1)}
-            disabled={loading}
-          >
-            <RefreshCw size={16} />
-            Refresh transfers
-          </button>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            {isOwner && (
+              <button type="button" className="shop-refresh-button" onClick={() => setShowForm((shown) => !shown)}>
+                <ArrowRightLeft size={16} />
+                New transfer
+              </button>
+            )}
+            <button
+              type="button"
+              className="shop-refresh-button"
+              onClick={() => setReload((n) => n + 1)}
+              disabled={loading}
+            >
+              <RefreshCw size={16} />
+              Refresh transfers
+            </button>
+          </div>
         </div>
+
+        {isOwner && showForm && (
+          <NewTransferForm
+            api={transferApi}
+            locations={data.locations}
+            onCreated={() => { setShowForm(false); setReload((n) => n + 1); }}
+            onCancel={() => setShowForm(false)}
+          />
+        )}
 
         {error && (
           <div
@@ -926,6 +957,10 @@ export default function StockTransfers() {
                 </tbody>
               </table>
             </div>
+
+            {isOwner && (
+              <TransferActions transfer={selected} api={transferApi} onDone={() => setReload((n) => n + 1)} />
+            )}
           </div>
         )}
       </main>
