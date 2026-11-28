@@ -2,7 +2,7 @@ const PRODUCT_PAGES = ['/products/catalogue', '/products/details', '/products/re
 // The first route for each role is its home page.
 const ROLE_PATHS = {
   CASHIER: ['/dashboard', '/sales/availability', '/sales/checkout', '/sales/history', '/sales/returns'],
-  OWNER: ['/dashboard/owner', '/dashboard', '/dashboard/product-manager', ...PRODUCT_PAGES, '/owner/approvals', '/owner/settings', '/sales/reports'],
+  OWNER: ['/dashboard/owner', '/dashboard', ...PRODUCT_PAGES, '/owner/approvals', '/owner/settings', '/sales/reports'],
   PRODUCT_MANAGER: ['/dashboard/product-manager', '/dashboard', ...PRODUCT_PAGES],
 };
 

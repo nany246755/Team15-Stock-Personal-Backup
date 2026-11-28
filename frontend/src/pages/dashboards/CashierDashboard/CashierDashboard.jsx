@@ -8,7 +8,6 @@ import ShopStockAlerts from '../../../components/dashboards/cashier/ShopStockAle
 import { useAuth } from '../../../hooks/useAuth.js';
 import { getCashierDashboard } from '../../../services/cashierDashboardApi.js';
 import Icon from '../../../components/ui/Icon.jsx';
-import { clockTime } from './cashierDashboard.js';
 
 function Loading() {
   return (
@@ -62,7 +61,7 @@ export default function CashierDashboard() {
       {!data ? (!error && <Loading />) : (
         <>
           <CashierHeader cashier={data.cashier} shop={data.shop} day={data.day} refreshing={refreshing} onRefresh={load}
-            updatedAt={updatedAt && clockTime(updatedAt, data.day.timezone)} />
+            updatedAt={updatedAt} />
           <p className="-mt-2 text-sm text-muted">Demo data. Nothing here is read from the database yet.</p>
           <CashierSummaryCards today={data.today} />
           <CashierQuickActions />
