@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
-import * as salesApi from '../../../services/salesDemoApi.js';
+import { useSalesApi } from '../../../hooks/useSalesApi.js';
 import Icon from '../../../components/ui/Icon.jsx';
 import Modal from '../shared/Modal.jsx';
 import { formatMoney } from '../shared/money.js';
 import PageTitle from '../shared/PageTitle.jsx';
 import Pictures from '../shared/Pictures.jsx';
+import ReturnDecision from '../ReturnApprovals/ReturnDecision.jsx';
 import ReturnDetails, { Status } from './ReturnDetails.jsx';
 import { dateTime, returnNumber, statuses, unitsOf, valueOf } from './returns.js';
 
-export default function ReturnRequests({ tabs, version }) {
-  const [status, setStatus] = useState('');
+// The cashier's requests in their shop, or, for the Owner, every shop's requests with Approve and Reject.
+export default function ReturnRequests({ tabs, version, owner = false, title = 'Returns', subtitle = 'Only sales made in this shop.' }) {
+  const salesApi = useSalesApi();
+  const [status, setStatus] = useState(owner ? 'PENDING' : '');
   const [{ returns, counts }, setData] = useState({ returns: [], counts: {} });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -25,7 +28,7 @@ export default function ReturnRequests({ tabs, version }) {
       .catch((problem) => current && setError(problem.message))
       .finally(() => current && setLoading(false));
     return () => { current = false; };
-  }, [status, version, attempt]);
+  }, [status, version, attempt, salesApi]);
 
   function select(id) {
     setChosenId(id);
@@ -33,12 +36,21 @@ export default function ReturnRequests({ tabs, version }) {
   }
 
   const selected = returns.find((item) => item.id === chosenId) ?? returns[0];
+
+  // After a decision the list reloads, so the counts and statuses come from the backend.
+  const decided = (request) => {
+    if (request) setChosenId(request.id);
+    setAttempt((count) => count + 1);
+  };
+  const decision = (request) => (owner && request.status === 'PENDING'
+    ? <ReturnDecision key={request.id} request={request} onDecided={decided} />
+    : null);
   const all = Object.values(counts).reduce((total, count) => total + count, 0);
 
   return (
     <div className="sales-grid">
       <main className="grid min-w-0 gap-5">
-        <PageTitle icon="return" title="Returns">Only sales made in this shop. Demo data, nothing is saved to the database.</PageTitle>
+        <PageTitle icon="return" title={title}>{subtitle}</PageTitle>
         {tabs}
 
         <div role="group" aria-label="Status" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -85,19 +97,19 @@ export default function ReturnRequests({ tabs, version }) {
             <div className="flex flex-col items-center gap-3 border-t border-line px-6 py-16 text-center">
               <span className="grid size-24 place-items-center rounded-full bg-marigold-wash"><Icon name="return" className="size-12 text-marigold" /></span>
               <p className="text-lg font-bold">No requests here</p>
-              <p className="text-muted">Choose another status, or start a new return.</p>
+              <p className="text-muted">{owner ? 'Nothing is waiting for you. Choose another status to see past decisions.' : 'Choose another status, or start a new return.'}</p>
             </div>
           )}
         </section>
       </main>
 
       <aside aria-label="Request details" className="card side-panel max-lg:hidden">
-        {selected && <ReturnDetails request={selected} />}
+        {selected && <ReturnDetails request={selected} showShop={owner} actions={decision(selected)} />}
       </aside>
 
       {dialogOpen && selected && (
         <Modal label="Request details" onClose={() => setDialogOpen(false)}>
-          <ReturnDetails request={selected} onClose={() => setDialogOpen(false)} />
+          <ReturnDetails request={selected} showShop={owner} actions={decision(selected)} onClose={() => setDialogOpen(false)} />
         </Modal>
       )}
     </div>

@@ -25,7 +25,7 @@ export default function ReturnSummary({ items, started, reason, received, missin
           <ul className="divide-y divide-line border-b border-line">
             {items.map((item) => (
               <li key={item.id} className="flex items-center gap-4 px-5 py-3">
-                <ProductArt category={item.category} className="size-12" />
+                <ProductArt name={item.name} category={item.category} className="size-12" />
                 <div className="min-w-0 flex-1">
                   <p className="leading-snug font-bold">{item.quantity} × {item.name}</p>
                   <p className={`text-sm ${item.condition ? 'text-muted' : 'font-semibold text-error'}`}>{item.condition ? conditionLabel(item.condition) : 'Choose the condition'}</p>

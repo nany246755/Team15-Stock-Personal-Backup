@@ -5,7 +5,7 @@ export default function Pictures({ items }) {
   return (
     <span className="flex gap-1">
       {shown.map((item) => (
-        <ProductArt key={item.id} category={item.category} className="size-11" />
+        <ProductArt key={item.id} name={item.name} category={item.category} className="size-11" />
       ))}
       {items.length > 3 && (
         <span className="grid size-11 place-items-center rounded-xl bg-midnight text-sm font-bold text-white">+{items.length - shown.length}</span>

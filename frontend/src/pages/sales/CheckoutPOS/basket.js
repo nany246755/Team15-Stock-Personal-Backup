@@ -38,6 +38,11 @@ export function basketReducer(state, action) {
     }
     case 'remove':
       return { lines: state.lines.filter((line) => line.id !== action.id), notice: '', lastId: null };
+    // The backend refused a price that changed: show the new prices before taking payment again.
+    case 'reprice': {
+      const prices = new Map(action.prices.map(({ productId, unitPrice }) => [productId, unitPrice]));
+      return { ...state, lines: state.lines.map((line) => (prices.has(line.id) ? { ...line, sellingPrice: prices.get(line.id) } : line)) };
+    }
     case 'notice':
       return { ...state, notice: action.notice };
     case 'restore':

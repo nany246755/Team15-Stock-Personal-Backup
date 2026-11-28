@@ -29,7 +29,7 @@ function ProductRow({ product, inBasket, disabled, onAdd }) {
   return (
     <li className={`flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line px-5 py-3.5 ${columns} ${inBasket ? 'bg-marigold-wash' : ''}`}>
       <div className="flex min-w-0 basis-full items-center gap-4">
-        <ProductArt category={product.category} className={`size-14 ${product.available < 1 ? 'opacity-50 grayscale' : ''}`} />
+        <ProductArt name={product.name} category={product.category} className={`size-14 ${product.available < 1 ? 'opacity-50 grayscale' : ''}`} />
         <div className="min-w-0">
           <p className="text-lg leading-snug font-bold">{product.name}</p>
           <p className="text-sm text-muted">

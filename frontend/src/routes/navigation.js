@@ -50,6 +50,7 @@ export const NAV_GROUPS = [
     title: "ACCOUNT",
     items: [
       { label: "Approvals Center", path: "/owner/approvals", section: "Management", icon: ShieldCheck, enabled: true, roles: ["OWNER"] },
+      { label: "Return Approvals", path: "/owner/returns", section: "Management", icon: RotateCcw, enabled: true, roles: ["OWNER"] },
       { label: "Settings & User Management", path: "/owner/settings", section: "Management", icon: Settings, enabled: true, roles: ["OWNER"] },
     ],
   },

@@ -71,6 +71,13 @@ test('a running month is compared with the same part of the month before', () =>
   assert.equal(periodLabel(comparisonBounds('2026-03', new Date(2026, 2, 31, 12))), '1–28 Feb');
 });
 
+test('the backend\'s text dates are labelled in the shop\'s timezone', () => {
+  // 1 October 00:00 to 28 October 00:00 in Cairo (UTC+3 in October 2026).
+  const previous = { from: '2026-09-30T21:00:00.000Z', to: '2026-10-27T21:00:00.000Z' };
+  assert.equal(periodLabel(previous, 'Africa/Cairo'), '1–27 Oct');
+  assert.equal(periodLabel(previous, 'UTC'), '30–27 Sep', 'the wrong timezone gives the wrong days');
+});
+
 test('products and shops add up to the total', async () => {
   const month = currentMonth();
   for (const shopId of ['', 'MAIN', 'S2']) {

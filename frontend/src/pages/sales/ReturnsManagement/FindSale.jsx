@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import * as salesApi from '../../../services/salesDemoApi.js';
+import { useSalesApi } from '../../../hooks/useSalesApi.js';
 import Icon from '../../../components/ui/Icon.jsx';
 import { formatMoney } from '../shared/money.js';
 import Pictures from '../shared/Pictures.jsx';
@@ -7,6 +7,7 @@ import { receiptNumber, saleTotal } from '../SalesHistory/salesHistory.js';
 import { dateTime, returnable } from './returns.js';
 
 export default function FindSale({ onChoose }) {
+  const salesApi = useSalesApi();
   const [search, setSearch] = useState('');
   const [sales, setSales] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -29,7 +30,7 @@ export default function FindSale({ onChoose }) {
       }
     }, 150);
     return () => { current = false; clearTimeout(timer); };
-  }, [search, attempt]);
+  }, [search, attempt, salesApi]);
 
   return (
     <section aria-label="Find the sale" className="card @container overflow-hidden">
